@@ -7,7 +7,7 @@ Portable config for [Claude Code](https://code.claude.com), copied into `~/.clau
 | File | Purpose | Installed as |
 | --- | --- | --- |
 | `CLAUDE.md` | Global instructions for every session: the Ambient memory block plus a primary plan/delegate flow | `~/.claude/CLAUDE.md` |
-| `mcp.json` | MCP servers: paper (local `paper mcp`), ambient (local HTTP), mobbin (through `mcp-remote`, which owns the OAuth login), browse (local `browse mcp`) | registered at user scope via `claude mcp add-json` |
+| `mcp.json` | MCP servers: paper (local `paper mcp`), ambient (local `ambient mcp`), mobbin (through `mcp-remote`, which owns the OAuth login), browse (local `browse mcp`) | registered at user scope via `claude mcp add-json` |
 | `agents/worker.md` | `worker` subagent: implements changes and runs commands/tests | `~/.claude/agents/worker.md` |
 | `agents/scout.md` | `scout` subagent: read-only research | `~/.claude/agents/scout.md` |
 | `agents/reviewer.md` | `reviewer` subagent: an independent, read-only code reviewer with the same brief as the other agents' reviewers | `~/.claude/agents/reviewer.md` |
@@ -26,6 +26,8 @@ claude mcp add-json --scope user <name> '<json from mcp.json>'
 
 The `paper` server runs the `paper` CLI that Paper Desktop installs into `~/.paper/bin`;
 add that directory to `PATH` (on Windows: `%USERPROFILE%\.paper\bin` in the user `Path`).
+The `ambient` server runs `ambient mcp` over stdio; keep Ambient Desktop (Rune) running and
+`ambient` on `PATH`.
 The `browse` server runs the `browse` CLI from `~/.local/bin`; keep that directory on `PATH`
 (on Windows: `%USERPROFILE%\.local\bin`) and install the browse extension in your Chrome-family browser.
 
@@ -63,8 +65,8 @@ the main thread to run it on the diff before reporting any non-trivial change do
 
 ## Ambient memory
 
-The `ambient` server is the MCP endpoint inside the running [Ambient](https://alexandria.so)
-desktop app (`http://127.0.0.1:8765/mcp`); its tools are unavailable when the app is closed.
+The `ambient` server is stdio via `ambient mcp` and requires [Ambient](https://alexandria.so)
+Desktop (Rune) running with `ambient` on `PATH`; its tools are unavailable when the app is closed.
 
 `CLAUDE.md` carries the same "always check Ambient memory" block Ambient writes into this file
 itself, with the same `ambient-memory:begin/end` markers, so Ambient keeps managing it. The
